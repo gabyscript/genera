@@ -27,9 +27,14 @@ BEGIN
         tu.Nombre AS Turno,
         m.Entrada,
         m.Salida,
-        CAST(DATEDIFF(MINUTE, m.Entrada, m.Salida) / 60.0 AS DECIMAL(5,2)) AS HorasTrabajadas,
-        DATEDIFF(MINUTE, tu.HoraEntrada, CAST(m.Entrada AS TIME)) AS AtrasoMin,
+        -- Contrato: 0.00 si falta entrada o salida (antes quedaba NULL).
+        ISNULL(CAST(DATEDIFF(MINUTE, m.Entrada, m.Salida) / 60.0 AS DECIMAL(5,2)), 0) AS HorasTrabajadas,
+        -- Se compara contra el inicio programado con fecha completa y no solo contra la hora (TIME), que fallaba en turnos
+        -- nocturnos; una entrada anticipada no es atraso negativo (antes Ana daba -2) y sin entrada el atraso es 0 (antes NULL).
+        CASE WHEN m.Entrada > p.InicioTurno THEN DATEDIFF(MINUTE, p.InicioTurno, m.Entrada) ELSE 0 END AS AtrasoMin,
         CASE
+            -- Salida sin entrada: el contrato solo admite tres estados, así que se informa Ausente con 0.00 h, pero se
+            -- muestra la Salida para no ocultar la marcación. Mejora propuesta: un estado 'Inconsistencia' (ver README).
             WHEN m.Entrada IS NULL THEN 'Ausente'
             WHEN m.Salida  IS NULL THEN 'Sin salida'
             ELSE 'Completo'
