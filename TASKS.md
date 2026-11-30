@@ -108,7 +108,7 @@ Gonzalo (inactivo) y Helena (empresa 2) no aparecen. Control adicional con `@Fec
 **Depende de:** 0
 
 - [x] 4.1 `Dominio/Rut`: normaliza (sin puntos, con guion, DV en mayúscula, sin ceros a la izquierda) y valida el DV módulo 11 · `feat`
-- [ ] 4.2 Pruebas de `Rut` (con/sin puntos, K mayúscula/minúscula, DV incorrecto, vacío, ceros a la izquierda, formato inválido) · `test` · agente: `tester`
+- [x] 4.2 Pruebas de `Rut` (con/sin puntos, K mayúscula/minúscula, DV incorrecto, vacío, ceros a la izquierda, formato inválido) · `test` · agente: `tester`
 
 **Checkpoint:** `dotnet test` → 0 fallas, ≥ 1 prueba de RUT. Casos clave: `9.876.543-3` → `9876543-3`; `11.223.344-k` → `11223344-K`; `12.345.678-1` → inválido; `22.222.222-2` → válido.
 
