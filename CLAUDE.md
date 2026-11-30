@@ -89,6 +89,7 @@ No proponer alternativas a estas decisiones salvo que el usuario lo pida.
 - El código debe entenderse por sí solo: nombres claros, métodos cortos, una responsabilidad por clase.
 - Comentarios solo cuando sean estrictamente necesarios para entender una regla no evidente (por ejemplo, el cálculo del dígito verificador o la ventana del turno nocturno). Nunca comentar lo que el código ya dice.
 - Nombres de variables, métodos, clases y parámetros en español, claros respecto de lo que hacen. En los identificadores, sin tildes ni ñ. Las palabras reservadas y las APIs del framework quedan en inglés.
+- Variables con tipo explícito (string, int, List<Rechazo>, (string Cuerpo, char Digito), etc.), también en deconstrucciones, out y patrones. No usar var, salvo donde el lenguaje lo exige (tipos anónimos).
 - Priorizar LINQ cuando sea posible y el resultado siga siendo legible. Materializar (ToList, ToHashSet) cuando una secuencia se recorre más de una vez.
 
 ### Git
