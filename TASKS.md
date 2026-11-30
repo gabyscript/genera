@@ -118,7 +118,7 @@ Gonzalo (inactivo) y Helena (empresa 2) no aparecen. Control adicional con `@Fec
 **Objetivo:** convertir el archivo en filas numeradas y clasificar cada una como válida o rechazada con su motivo (pasos 1 a 3), sin base de datos.
 **Depende de:** 4, decisiones D3 y D6 (tomadas)
 
-- [ ] 5.1 `Importacion/LectorCsv`: quita BOM, valida encabezado (`rut;fecha_hora;tipo;origen` con trim), ignora líneas vacías conservando el número de línea; errores de archivo (ruta faltante, inexistente, vacío, encabezado inválido) como excepción propia · `feat`
+- [x] 5.1 `Importacion/LectorCsv`: quita BOM, valida encabezado (`rut;fecha_hora;tipo;origen` con trim), ignora líneas vacías conservando el número de línea; errores de archivo (ruta faltante, inexistente, vacío, encabezado inválido) como excepción propia · `feat`
 - [ ] 5.2 `Dominio/MotivoRechazo` y `Dominio/Rechazo(linea, rut, motivo)`, con motivos explicativos (ver "Motivos de rechazo" al final) · `feat`
 - [ ] 5.3 `Importacion/ValidadorFila`: reglas 1 a 3 en orden (columnas/obligatorios → RUT → fecha exacta, tipo, origen ≤ 20) y devuelve la marcación candidata o el rechazo. Tipo estricto: solo `E` o `S` en mayúscula (D3) · `feat`
 - [ ] 5.4 Pruebas de `LectorCsv` (con contenido en memoria, sin archivo real) y `ValidadorFila` · `test` · agente: `tester`
