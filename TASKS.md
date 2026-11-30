@@ -143,7 +143,7 @@ Gonzalo (inactivo) y Helena (empresa 2) no aparecen. Control adicional con `@Fec
 **Objetivo:** la consola importa el archivo de punta a punta y es idempotente.
 **Depende de:** 6, decisiones D4 y D5 (tomadas)
 
-- [ ] 7.1 `Importacion/Importador`: lee → valida (1-3) → carga catálogos → valida (4-5) → inserta → devuelve resumen (leídas, aceptadas, rechazadas) · `feat`
+- [x] 7.1 `Importacion/Importador`: lee → valida (1-3) → carga catálogos → valida (4-5) → inserta → devuelve resumen (leídas, aceptadas, rechazadas) · `feat`
 - [ ] 7.2 `Importacion/EscritorRechazos`: `rechazos.csv` con `;` y encabezado `linea;rut;motivo` · `feat`
 - [ ] 7.3 `Program.cs`: configuración, ruta desde `args[0]` o `Importacion:RutaArchivo`, resumen en consola, código de salida ≠ 0 en errores de archivo o de base de datos · `feat` · revisor: `revisor-pr`
 
