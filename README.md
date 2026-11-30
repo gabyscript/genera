@@ -71,6 +71,11 @@ Kit 01 + kit 03 (292.021 marcaciones). `SET STATISTICS IO, TIME ON`, segunda eje
 
 TODO
 
+## Limitaciones y mejoras propuestas
+
+- **Inserción fila por fila:** las marcaciones válidas se insertan con un `INSERT` parametrizado por fila dentro de una sola transacción. Es correcto y suficiente para el tamaño del archivo; para cargas grandes convendría `SqlBulkCopy` con la misma `SqlTransaction`, que envía todo en un solo viaje.
+- **Límite de 2.100 parámetros:** los trabajadores se buscan con `WHERE Rut IN @Ruts` (un parámetro por RUT distinto), y SQL Server admite como máximo 2.100 parámetros por consulta. Un archivo con más RUT distintos fallaría; la alternativa es un parámetro con valores de tabla (TVP) o `STRING_SPLIT`.
+
 ## Parte 3: uso de IA
 
 TODO
