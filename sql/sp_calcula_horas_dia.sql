@@ -15,6 +15,16 @@
 -- Debe listar a TODOS los trabajadores activos de la empresa que tengan turno asignado ese día, incluidos los ausentes.
 -- Prueba: EXEC dbo.sp_calcula_horas_dia @EmpresaId = 1, @Fecha = '2026-09-15';
 
+-- Índice único (TrabajadorId, FechaHora, Tipo):
+--   · Procedimiento: seek por trabajador y rango de FechaHora; incluye Tipo, así que cubre la consulta sin ir a la tabla.
+--   · Importador (Parte 2): impide insertar dos veces la misma marcación, lo que asegura la idempotencia.
+-- Se crea solo si no existe para que el script se pueda ejecutar más de una vez.
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE object_id = OBJECT_ID('dbo.Marcacion') AND name = 'UX_Marcacion_Trabajador_FechaHora_Tipo')
+    CREATE UNIQUE NONCLUSTERED INDEX UX_Marcacion_Trabajador_FechaHora_Tipo
+        ON dbo.Marcacion (TrabajadorId, FechaHora, Tipo);
+GO
+
 IF OBJECT_ID('dbo.sp_calcula_horas_dia','P') IS NOT NULL DROP PROCEDURE dbo.sp_calcula_horas_dia;
 GO
 CREATE PROCEDURE dbo.sp_calcula_horas_dia
