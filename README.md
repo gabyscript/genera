@@ -186,5 +186,5 @@ Kit 01 + kit 03 (292.021 marcaciones). `SET STATISTICS IO, TIME ON`, segunda eje
 - **Prompt útil 1:** "Crea TASKS.md con el plan completo: fases con subtareas de un commit cada una y un checkpoint verificable por fase, con el comando exacto y el resultado esperado". Ordenó el trabajo y dejó cada avance comprobable.
 - **Prompt útil 2:** la regla de `CLAUDE.md` "Antes de un cambio que toque varios archivos o implique una decisión de diseño, presentar un plan corto y esperar aprobación", junto con la revisión de `revisor-pr` al cerrar cada parte (detectó, por ejemplo, ventanas de turnos solapadas y fechas que `datetime` no admite).
 - **Propuesta descartada:** un agente de arquitectura, porque era sobreingeniería; preferí mantener la solución simple, acorde a una prueba técnica.
-- **Verificación manual:** verifiqué a mano cada parte del desarrollo a medida que iba haciendo los commits, y en la fase final probé la solución de punta a punta.
+- **Verificación manual:** revisé y probé a mano cada parte durante todo el desarrollo, antes de cada commit; como cierre, sumé una prueba completa de punta a punta.
 - **Horas reales:** 3 horas.
