@@ -1,4 +1,14 @@
-﻿-- Prueba técnica Genera · Kit 02: procedimiento a revisar
+﻿-- Prueba técnica Genera · Kit 02: procedimiento corregido
+--
+-- Correcciones (qué estaba mal → qué se cambió):
+--   1. Ausentes omitidos: el filtro de fecha sobre Marcacion en el WHERE convertía el LEFT JOIN en INNER JOIN → OUTER APPLY.
+--   2. Turno nocturno mal calculado: se agrupaba por día calendario → ventana alrededor del turno programado (±4 h).
+--   3. Filtro no sargable: CONVERT sobre FechaHora impedía usar índices → rango directo sobre FechaHora.
+--   4. Atraso negativo y erróneo en turno nocturno: comparaba solo TIME → contra el inicio programado completo, mínimo 0.
+--   5. NULL en HorasTrabajadas y AtrasoMin: el contrato pide 0 → ISNULL y CASE con 0 por defecto.
+--   6. Salida sin entrada sin regla explícita → Ausente mostrando la Salida (el contrato no admite otro estado).
+--   7. Horas con DATEDIFF(MINUTE) contaban cambios de minuto y no tiempo transcurrido → DATEDIFF(SECOND) / 3600.
+--
 -- Contrato de salida (NO cambiar nombres ni tipos de columna):
 --   TrabajadorId INT · Rut · Nombre · Turno · Entrada DATETIME2 · Salida DATETIME2
 --   HorasTrabajadas DECIMAL(5,2) (0.00 si falta entrada o salida) · AtrasoMin INT (0 si no hay atraso) · Estado ('Completo' | 'Sin salida' | 'Ausente')
@@ -16,8 +26,7 @@ BEGIN
 
     -- Las marcaciones se buscan alrededor del turno programado y no por día calendario:
     -- así un turno nocturno (22:00 a 06:00) toma su salida del día siguiente y no la del turno anterior.
-    -- 4 h cubren entradas anticipadas y horas extra sin alcanzar el turno del día siguiente (hay 15-16 h entre turnos).
-    -- Es variable local y no parámetro para no cambiar la firma del procedimiento.
+    -- 4 h cubren entradas anticipadas y horas extra. Es variable local y no parámetro para no cambiar la firma.
     DECLARE @MargenVentanaHoras INT = 4;
 
     SELECT
@@ -25,45 +34,48 @@ BEGIN
         t.Rut,
         t.Nombre,
         tu.Nombre AS Turno,
-        m.Entrada,
-        m.Salida,
-        -- Contrato: 0.00 si falta entrada o salida (antes quedaba NULL).
-        ISNULL(CAST(DATEDIFF(MINUTE, m.Entrada, m.Salida) / 60.0 AS DECIMAL(5,2)), 0) AS HorasTrabajadas,
-        -- Se compara contra el inicio programado con fecha completa y no solo contra la hora (TIME), que fallaba en turnos
-        -- nocturnos; una entrada anticipada no es atraso negativo (antes Ana daba -2) y sin entrada el atraso es 0 (antes NULL).
-        CASE WHEN m.Entrada > p.InicioTurno THEN DATEDIFF(MINUTE, p.InicioTurno, m.Entrada) ELSE 0 END AS AtrasoMin,
+        marcas.Entrada,
+        marcas.Salida,
+        -- Segundos y no minutos: DATEDIFF(MINUTE) cuenta cambios de minuto y no el tiempo transcurrido.
+        ISNULL(CAST(DATEDIFF(SECOND, marcas.Entrada, marcas.Salida) / 3600.0 AS DECIMAL(5,2)), 0) AS HorasTrabajadas,
+        -- Contra el inicio programado con fecha completa (válido en turnos nocturnos); una entrada anticipada es atraso 0.
+        CASE WHEN marcas.Entrada > programado.InicioTurno
+             THEN DATEDIFF(MINUTE, programado.InicioTurno, marcas.Entrada)
+             ELSE 0
+        END AS AtrasoMin,
         CASE
             -- Salida sin entrada: el contrato solo admite tres estados, así que se informa Ausente con 0.00 h, pero se
             -- muestra la Salida para no ocultar la marcación. Mejora propuesta: un estado 'Inconsistencia' (ver README).
-            WHEN m.Entrada IS NULL THEN 'Ausente'
-            WHEN m.Salida  IS NULL THEN 'Sin salida'
+            WHEN marcas.Entrada IS NULL THEN 'Ausente'
+            WHEN marcas.Salida  IS NULL THEN 'Sin salida'
             ELSE 'Completo'
         END AS Estado
     FROM dbo.Trabajador t
     INNER JOIN dbo.TrabajadorTurno tt ON tt.TrabajadorId = t.TrabajadorId AND tt.Fecha = @Fecha
     INNER JOIN dbo.Turno tu           ON tu.TurnoId = tt.TurnoId
-    -- Inicio y fin programados como fecha y hora completas (el fin pasa al día siguiente si el turno cruza medianoche).
-    -- Se calculan una sola vez por fila para reutilizarlos en la ventana.
+    -- Inicio y fin como fecha y hora completas: el fin pasa al día siguiente si el turno cruza medianoche.
     CROSS APPLY (
         SELECT
             DATEADD(SECOND, DATEDIFF(SECOND, CAST('00:00' AS TIME(0)), tu.HoraEntrada), CAST(@Fecha AS DATETIME2(0))) AS InicioTurno,
             DATEADD(SECOND, DATEDIFF(SECOND, CAST('00:00' AS TIME(0)), tu.HoraSalida),
                     DATEADD(DAY, CAST(tu.CruzaMedianoche AS INT), CAST(@Fecha AS DATETIME2(0)))) AS FinTurno
-    ) p
+    ) programado
     -- OUTER APPLY devuelve siempre una fila (con NULL si no hay marcaciones), así los ausentes siguen en el resultado.
-    -- Antes, filtrar la tabla del LEFT JOIN en el WHERE lo convertía en INNER JOIN y los ausentes desaparecían.
-    -- Primera entrada y última salida de la ventana: las marcaciones repetidas (doble entrada) no alteran el cálculo.
     OUTER APPLY (
+        -- Primera entrada y última salida: las marcaciones repetidas (doble entrada) no alteran el cálculo.
         SELECT
-            MIN(CASE WHEN mm.Tipo = 'E' THEN mm.FechaHora END) AS Entrada,
-            MAX(CASE WHEN mm.Tipo = 'S' THEN mm.FechaHora END) AS Salida
-        FROM dbo.Marcacion mm
-        -- Rango directo sobre FechaHora (sargable): puede usar un índice por (TrabajadorId, FechaHora).
-        -- Antes, CONVERT(VARCHAR, FechaHora, 112) aplicaba una función a la columna y obligaba a leer todas sus filas.
-        WHERE mm.TrabajadorId = t.TrabajadorId
-          AND mm.FechaHora >= DATEADD(HOUR, -@MargenVentanaHoras, p.InicioTurno)
-          AND mm.FechaHora <  DATEADD(HOUR,  @MargenVentanaHoras, p.FinTurno)
-    ) m
+            MIN(CASE WHEN mc.Tipo = 'E' THEN mc.FechaHora END) AS Entrada,
+            MAX(CASE WHEN mc.Tipo = 'S' THEN mc.FechaHora END) AS Salida
+        FROM dbo.Marcacion mc
+        -- Rango directo sobre FechaHora (sargable): permite un seek sobre el índice (TrabajadorId, FechaHora, Tipo).
+        WHERE mc.TrabajadorId = t.TrabajadorId
+          AND mc.FechaHora >= DATEADD(HOUR, -@MargenVentanaHoras, programado.InicioTurno)
+          AND mc.FechaHora <  DATEADD(HOUR,  @MargenVentanaHoras, programado.FinTurno)
+          -- La entrada solo cuenta antes del fin programado y la salida solo después del inicio: si cambia el turno
+          -- entre días (nocturno seguido de diurno) las ventanas se solapan y no deben tomarse marcaciones del turno vecino.
+          AND (   (mc.Tipo = 'E' AND mc.FechaHora < programado.FinTurno)
+               OR (mc.Tipo = 'S' AND mc.FechaHora > programado.InicioTurno))
+    ) marcas
     WHERE t.EmpresaId = @EmpresaId
       AND t.Activo = 1
     ORDER BY t.Nombre;

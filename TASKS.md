@@ -70,7 +70,7 @@ Hallazgos verificados contra `kit/02`:
 
 - [x] 2.1 Calcular por trabajador el inicio y fin programado del turno (`@Fecha + HoraEntrada`; fin +1 día si `CruzaMedianoche`) y buscar marcaciones en la ventana `[inicio − 4 h, fin + 4 h)` con `OUTER APPLY` (corrige H1, H2; D1) · `fix`
 - [x] 2.2 Atraso como `DATEDIFF(MINUTE, inicio programado, Entrada)` acotado a 0; `ISNULL` a 0 en horas y atraso; salida sin entrada → `Ausente` mostrando la Salida, 0.00 h, con comentario en el SQL que explique la elección y remita a la mejora propuesta "Inconsistencia" (corrige H3, H4, H6; D2) · `fix`
-- [ ] 2.3 Comentario de una línea por corrección en `sql/sp_calcula_horas_dia.sql` (qué estaba mal / qué cambió) · `docs` · revisor: `revisor-pr`
+- [x] 2.3 Comentario de una línea por corrección en `sql/sp_calcula_horas_dia.sql` (qué estaba mal / qué cambió) · `docs` · revisor: `revisor-pr`. Ajustes de la revisión: entrada acotada al fin programado y salida al inicio (ventanas solapadas), horas por segundos, alias descriptivos, comentarios sin repetir la cabecera.
 
 **Checkpoint:** reiniciar datos y ejecutar el EXEC de referencia. Resultado exacto (6 filas, orden por Nombre):
 
@@ -213,7 +213,6 @@ Cada motivo dice qué falló y, cuando aplica, qué se esperaba. `{n}` y `{campo
 ## Fuera de alcance
 - **Docker, CI, logging estructurado, inyección de dependencias, EF Core, CsvHelper:** no suman puntos y CLAUDE.md los descarta.
 - **Pruebas de integración contra SQL Server:** CLAUDE.md fija pruebas de lógica pura; la parte de datos se verifica con los checkpoints manuales de las Fases 6, 7 y 9.
-- **Ventanas solapadas entre turnos distintos en días consecutivos** (por ejemplo, nocturno el 14 y diurno el 15): no ocurre en los datos; se menciona como limitación en el README.
 - **Importaciones concurrentes:** el índice único evita duplicados; si dos procesos chocan, la transacción falla completa y se reintenta. No se implementa reintento.
 - **Archivos de gran volumen (streaming / bulk copy):** el CSV es pequeño; `SqlBulkCopy` se menciona como mejora, no se implementa.
 - **Validar RUT del kit 03:** el propio kit indica que sus DV son ficticios.
