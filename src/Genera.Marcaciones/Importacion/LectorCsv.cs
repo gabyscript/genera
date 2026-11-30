@@ -17,7 +17,7 @@ public static class LectorCsv
             throw new ArchivoInvalidoException("No se indicó la ruta del archivo a importar.");
 
         if (!File.Exists(ruta))
-            throw new ArchivoInvalidoException($"El archivo no existe: {ruta}");
+            throw new ArchivoInvalidoException($"El archivo no existe: {ruta} (ruta completa: {Path.GetFullPath(ruta)})");
 
         try
         {

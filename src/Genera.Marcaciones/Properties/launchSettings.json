@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "Genera.Marcaciones": {
+      "commandName": "Project",
+      "workingDirectory": "$(ProjectDir)..\\.."
+    }
+  }
+}
