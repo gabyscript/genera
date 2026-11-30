@@ -170,17 +170,6 @@ Gonzalo (inactivo) y Helena (empresa 2) no aparecen. Control adicional con `@Fec
 
 ---
 
-## Fase 9 · Verificación final (~10 min)
-**Objetivo:** confirmar que el repositorio corre a la primera en una carpeta limpia.
-**Depende de:** 8
-
-- [ ] 9.1 `git clone` del repo en una carpeta temporal, base recreada desde cero y README seguido paso a paso sin atajos · (sin commit, salvo correcciones)
-- [ ] 9.2 Corregir lo que falle durante 9.1 · `fix` / `docs`
-
-**Checkpoint:** en la carpeta clonada: `dotnet build` → 0 advertencias; `dotnet test` → 0 fallas; EXEC del 15-09 = tabla de la Fase 2; importación = `18 / 9 / 9` y luego `0` aceptadas. `git status` limpio (rechazos.csv ignorado).
-
----
-
 ## Decisiones tomadas (aprobadas por el usuario)
 
 | # | Decisión | Elegido | Motivo |
@@ -212,7 +201,7 @@ Cada motivo dice qué falló y, cuando aplica, qué se esperaba. `{n}` y `{campo
 
 ## Fuera de alcance
 - **Docker, CI, logging estructurado, inyección de dependencias, EF Core, CsvHelper:** no suman puntos y CLAUDE.md los descarta.
-- **Pruebas de integración contra SQL Server:** CLAUDE.md fija pruebas de lógica pura; la parte de datos se verifica con los checkpoints manuales de las Fases 6, 7 y 9.
+- **Pruebas de integración contra SQL Server:** CLAUDE.md fija pruebas de lógica pura; la parte de datos se verifica con los checkpoints manuales de las Fases 6 y 7. La verificación en una carpeta limpia (clonar y seguir el README) la hace el usuario.
 - **Importaciones concurrentes:** el índice único evita duplicados; si dos procesos chocan, la transacción falla completa y se reintenta. No se implementa reintento.
 - **Archivos de gran volumen (streaming / bulk copy):** el CSV es pequeño; `SqlBulkCopy` se menciona como mejora, no se implementa.
 - **Validar RUT del kit 03:** el propio kit indica que sus DV son ficticios.

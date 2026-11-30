@@ -16,12 +16,13 @@ Todos los datos son ficticios. `kit/` contiene los archivos originales del enunc
 Desde la raíz del repositorio (los comandos funcionan igual en CMD y PowerShell):
 
 ```
-sqlcmd -S "(localdb)\MSSQLLocalDB" -E -Q "CREATE DATABASE PruebaGenera"
+sqlcmd -S "(localdb)\MSSQLLocalDB" -E -Q "IF DB_ID('PruebaGenera') IS NULL CREATE DATABASE PruebaGenera"
 sqlcmd -S "(localdb)\MSSQLLocalDB" -E -f 65001 -d PruebaGenera -i kit/01-esquema-y-datos.sql
 sqlcmd -S "(localdb)\MSSQLLocalDB" -E -f 65001 -d PruebaGenera -i sql/sp_calcula_horas_dia.sql
 ```
 
-- `sql/sp_calcula_horas_dia.sql` reemplaza a `kit/02`: crea el índice único sobre `Marcacion` y el procedimiento corregido. Se puede ejecutar más de una vez.
+- Los tres comandos se pueden repetir: la base se crea solo si no existe, el kit 01 recrea las tablas con sus datos originales y `sql/sp_calcula_horas_dia.sql` crea el índice solo si no existe.
+- `sql/sp_calcula_horas_dia.sql` reemplaza a `kit/02`: crea el índice único sobre `Marcacion` y el procedimiento corregido.
 - `-f 65001` lee los scripts como UTF-8 (los nombres llevan tildes y Ñ).
 - El kit 01 hace `DROP`/`CREATE` de las tablas: si se recarga, hay que volver a ejecutar `sql/sp_calcula_horas_dia.sql`.
 
