@@ -44,8 +44,8 @@ Estimación total restante: **~2 h 40 min** (sin opcionales). Excede las 2 h sug
 **Objetivo:** tener PruebaGenera cargada con kit 01 + 02 y registrar el resultado actual (incorrecto) del procedimiento.
 **Depende de:** 0
 
-- [ ] 1.1 Crear `PruebaGenera` en LocalDB, ejecutar `kit/01` y `kit/02` (sin cambios en el repo).
-- [ ] 1.2 Registrar en el README (sección Parte 1) la línea base: salida actual del EXEC del 15-09 · `docs`
+- [x] 1.1 Crear `PruebaGenera` en LocalDB, ejecutar `kit/01` y `kit/02` (sin cambios en el repo).
+- [x] 1.2 Registrar en el README (sección Parte 1) la línea base: salida actual del EXEC del 15-09 · `docs`
 
 **Checkpoint:**
 - `%SQL% -Q "SELECT COUNT(*) FROM PruebaGenera.dbo.Marcacion"` → `21`
@@ -62,7 +62,7 @@ Hallazgos verificados contra `kit/02`:
 |---|---|---|
 | H1 | Filtro sobre `m.FechaHora` en el WHERE convierte el LEFT JOIN en INNER | Carla (ausente) desaparece |
 | H2 | Agrupa por día calendario, no por turno | Elena toma la salida del turno del 14 (−15,92 h); Felipe pierde su salida del 16 (`Sin salida`) |
-| H3 | Atraso compara solo `TIME` contra `HoraEntrada` y no se acota a 0 | Ana −2; en turno nocturno una entrada después de medianoche daría ~−1300 |
+| H3 | Atraso compara solo `TIME` contra `HoraEntrada` y no se acota a 0 | Ana −2, Elena −5 (entradas anticipadas); en turno nocturno una entrada después de medianoche daría ~−1300 |
 | H4 | Sin `ISNULL`: horas y atraso quedan NULL | Carla/Felipe con NULL en vez de 0 |
 | H5 | `LEFT JOIN Marcacion` sin rango de fecha en el ON + `CONVERT` no sargable + sin índices | Lee todo el historial del trabajador (ver Fase 3) |
 | H6 | Salida sin entrada cae en `Ausente` sin regla explícita | Caso no presente en datos; se resuelve según D2 |
