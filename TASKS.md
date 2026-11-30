@@ -120,7 +120,7 @@ Gonzalo (inactivo) y Helena (empresa 2) no aparecen. Control adicional con `@Fec
 
 - [x] 5.1 `Importacion/LectorCsv`: quita BOM, valida encabezado (`rut;fecha_hora;tipo;origen` con trim), ignora líneas vacías conservando el número de línea; errores de archivo (ruta faltante, inexistente, vacío, encabezado inválido) como excepción propia · `feat`
 - [x] 5.2 `Dominio/MotivoRechazo` y `Dominio/Rechazo(linea, rut, motivo)`, con motivos explicativos (ver "Motivos de rechazo" al final) · `feat`
-- [ ] 5.3 `Importacion/ValidadorFila`: reglas 1 a 3 en orden (columnas/obligatorios → RUT → fecha exacta, tipo, origen ≤ 20) y devuelve la marcación candidata o el rechazo. Tipo estricto: solo `E` o `S` en mayúscula (D3) · `feat`
+- [x] 5.3 `Importacion/ValidadorFila`: reglas 1 a 3 en orden (columnas/obligatorios → RUT → fecha exacta, tipo, origen ≤ 20) y devuelve la marcación candidata o el rechazo. Tipo estricto: solo `E` o `S` en mayúscula (D3) · `feat`
 - [ ] 5.4 Pruebas de `LectorCsv` (con contenido en memoria, sin archivo real) y `ValidadorFila` · `test` · agente: `tester`
 
 **Checkpoint:** `dotnet test` → 0 fallas. Casos clave: hora `25:00:00` → rechazo por fecha; tipo `X` → rechazo por tipo; tipo `e` → rechazo por tipo; línea 19 de `data/marcaciones.csv` (rut vacío) → rechazo por campo obligatorio; línea vacía intermedia no cuenta como leída pero sí desplaza el número de línea.

@@ -6,10 +6,10 @@ public static class LectorCsv
 {
     public const char Separador = ';';
 
+    public static readonly IReadOnlyList<string> Columnas = ["rut", "fecha_hora", "tipo", "origen"];
+
     private const char MarcaOrdenBytes = '﻿';
     private const int NumeroLineaEncabezado = 1;
-
-    private static readonly string[] ColumnasEsperadas = ["rut", "fecha_hora", "tipo", "origen"];
 
     public static IReadOnlyList<FilaCsv> LeerArchivo(string? ruta)
     {
@@ -62,10 +62,10 @@ public static class LectorCsv
 
     private static void ValidarEncabezado(string encabezado)
     {
-        bool esValido = Separar(encabezado).SequenceEqual(ColumnasEsperadas, StringComparer.OrdinalIgnoreCase);
+        bool esValido = Separar(encabezado).SequenceEqual(Columnas, StringComparer.OrdinalIgnoreCase);
         if (!esValido)
             throw new ArchivoInvalidoException(
-                $"Encabezado inválido: se esperaba '{string.Join(Separador, ColumnasEsperadas)}' y se encontró '{encabezado}'.");
+                $"Encabezado inválido: se esperaba '{string.Join(Separador, Columnas)}' y se encontró '{encabezado}'.");
     }
 
     private static string[] Separar(string texto) =>
