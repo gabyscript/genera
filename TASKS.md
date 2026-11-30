@@ -160,11 +160,11 @@ Gonzalo (inactivo) y Helena (empresa 2) no aparecen. Control adicional con `@Fec
 **Objetivo:** cualquiera puede preparar la base, ejecutar todo y entender las decisiones leyendo solo el README.
 **Depende de:** 2, 3, 7
 
-- [ ] 8.1 Secciones "Preparar la base de datos", "Ejecutar la importación" y "Ejecutar las pruebas" con comandos exactos · `docs`
-- [ ] 8.2 "Parte 1": una línea por corrección (H1–H7), índice y antes/después del EXEC · `docs`
-- [ ] 8.3 "Parte 2: decisiones": Dapper, `Split`, índice único, orden de validaciones, decisiones D1–D6 · `docs`
-- [ ] 8.4 "Mejoras propuestas": estado `Inconsistencia` en el procedimiento (D2) y opción configurable para aceptar `tipo` en minúsculas (D3) · `docs`
-- [ ] 8.5 "Parte 3: uso de IA" (≤ 10 líneas: herramienta, dos prompts útiles, una propuesta descartada y por qué, qué se verificó a mano, horas reales) · `docs`
+- [x] 8.1 Secciones "Preparar la base de datos", "Ejecutar la importación" y "Ejecutar las pruebas" con comandos exactos · `docs`
+- [x] 8.2 "Parte 1": una línea por corrección (H1–H7), índice y antes/después del EXEC · `docs`
+- [x] 8.3 "Parte 2: decisiones": Dapper, `Split`, índice único, orden de validaciones, decisiones D1–D6 · `docs`
+- [x] 8.4 "Mejoras propuestas": estado `Inconsistencia` en el procedimiento (D2) y opción configurable para aceptar `tipo` en minúsculas (D3) · `docs`
+- [x] 8.5 "Parte 3: uso de IA" (≤ 10 líneas: herramienta, dos prompts útiles, una propuesta descartada y por qué, qué se verificó a mano, horas reales) · `docs`
 
 **Checkpoint:** la sección Parte 3 tiene ≤ 10 líneas y los 5 puntos pedidos. Ninguna sección dice `TODO`. `git grep -n -i -E "password|pwd=|user id=|sa;"` → sin resultados.
 
