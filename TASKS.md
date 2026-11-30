@@ -93,7 +93,7 @@ Gonzalo (inactivo) y Helena (empresa 2) no aparecen. Control adicional con `@Fec
 
 - [x] 3.1 En `sql/sp_calcula_horas_dia.sql`, antes del procedimiento: índice único `UX_Marcacion_Trabajador_FechaHora_Tipo (TrabajadorId, FechaHora, Tipo)`, creado solo si no existe (script re-ejecutable) · `feat`
 - [x] 3.2 Explicar el índice en el README (sirve a la ventana del procedimiento y al control de duplicados) · `docs`
-- [ ] 3.3 *(opcional)* Cargar `kit/03` y comparar `SET STATISTICS IO ON` antes y después; anotar lecturas lógicas de `Marcacion` en el README · `docs`
+- [x] 3.3 *(opcional)* Cargar `kit/03` y comparar `SET STATISTICS IO ON` antes y después; anotar lecturas lógicas de `Marcacion` en el README · `docs`
 
 **Checkpoint:**
 - `%SQL% -d PruebaGenera -Q "SELECT name FROM sys.indexes WHERE object_id = OBJECT_ID('dbo.Marcacion') AND is_unique = 1 AND name LIKE 'UX_%'"` → 1 fila.

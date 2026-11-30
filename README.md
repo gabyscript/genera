@@ -52,6 +52,21 @@ CREATE UNIQUE NONCLUSTERED INDEX UX_Marcacion_Trabajador_FechaHora_Tipo
 
 Como el kit 01 hace `DROP`/`CREATE` de las tablas, al recargarlo se pierde el índice: después de recargarlo hay que volver a ejecutar `sql/sp_calcula_horas_dia.sql`.
 
+### Medición con volumen (kit 03, opcional)
+
+Kit 01 + kit 03 (292.021 marcaciones). `SET STATISTICS IO, TIME ON`, segunda ejecución (caché caliente), LocalDB en un equipo de escritorio:
+
+| Escenario | Empresa 1 · 15-09 (6 trabajadores) | Empresa 3 · 14-09 (200 trabajadores) |
+|---|---|---|
+| A · Original, sin índice | 1.348 lecturas lógicas · 57 ms | 1.348 lecturas lógicas · 60 ms |
+| B · Corregido, sin índice | 1.348 lecturas lógicas · 631 ms | 1.348 lecturas lógicas · 583 ms |
+| C · Corregido, con índice | **24 lecturas lógicas · 27 ms** | **866 lecturas lógicas · 3 ms** |
+
+- **A → C:** en la empresa 1, las lecturas sobre `Marcacion` bajan de 1.348 a 24 (unas 56 veces menos): un *seek* por trabajador en vez de recorrer la tabla completa.
+- **B:** sin el índice, el procedimiento corregido igual recorre toda la tabla y además gasta más CPU, porque evalúa la ventana de cada trabajador sobre todas las filas. La corrección lógica y el índice van juntos: el rango sargable solo rinde con el índice.
+- Los tiempos son orientativos (dependen del equipo y la caché); las lecturas lógicas son la comparación estable.
+- Con el volumen cargado, el resultado de la empresa 1 es idéntico al de la tabla esperada.
+
 ## Parte 2: decisiones
 
 TODO
