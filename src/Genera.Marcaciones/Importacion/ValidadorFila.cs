@@ -33,7 +33,8 @@ public static class ValidadorFila
         if (origen.Length > Marcacion.LargoMaximoOrigen)
             return Rechazar(fila, MotivoRechazo.OrigenDemasiadoLargo(Marcacion.LargoMaximoOrigen, origen.Length));
 
-        return ResultadoFila.Aceptada(new Marcacion(fila.NumeroLinea, rut, fechaHora, tipo[0], origen));
+        return ResultadoFila.Aceptada(
+            new Marcacion(fila.NumeroLinea, fila.Campos[IndiceRut], rut, fechaHora, tipo[0], origen));
     }
 
     private static string? ValidarCantidadDeColumnas(IReadOnlyList<string> campos) =>

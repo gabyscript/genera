@@ -131,7 +131,7 @@ Gonzalo (inactivo) y Helena (empresa 2) no aparecen. Control adicional con `@Fec
 **Objetivo:** resolver trabajadores y duplicados contra la base sin consultas por fila, e insertar todo en una transacción.
 **Depende de:** 3 (índice único), 5
 
-- [ ] 6.1 `Importacion/ValidadorContexto` (lógica pura): reglas 4 y 5 sobre catálogos en memoria (diccionario RUT → trabajador, `HashSet` de marcaciones existentes y de las ya aceptadas en el archivo) · `feat`
+- [x] 6.1 `Importacion/ValidadorContexto` (lógica pura): reglas 4 y 5 sobre catálogos en memoria (diccionario RUT → trabajador, `HashSet` de marcaciones existentes y de las ya aceptadas en el archivo) · `feat`
 - [ ] 6.2 Pruebas de reglas 4 y 5 (inexistente, inactivo, otra empresa, duplicado en archivo, mismo RUT con/sin puntos, mismo instante con distinto tipo no es duplicado, duplicado contra BD) · `test` · agente: `tester`
 - [ ] 6.3 `Datos/BaseDatosMarcaciones` con Dapper, todo parametrizado: trabajadores por lista de RUT (`WHERE Rut IN @Ruts`), marcaciones existentes de esos trabajadores en el rango de fechas del archivo, inserción de las válidas en una sola transacción · `feat` · revisor: `revisor-pr`
 
