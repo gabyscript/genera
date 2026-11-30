@@ -68,7 +68,7 @@ Hallazgos verificados contra `kit/02`:
 | H6 | Salida sin entrada cae en `Ausente` sin regla explícita | Caso no presente en datos; se resuelve según D2 |
 | H7 | Marcaciones dobles (Diego 08:00:00 y 08:00:40) | Correcto con MIN/MAX; la corrección debe mantener "primera E, última S" dentro de la ventana |
 
-- [ ] 2.1 Calcular por trabajador el inicio y fin programado del turno (`@Fecha + HoraEntrada`; fin +1 día si `CruzaMedianoche`) y buscar marcaciones en la ventana `[inicio − 4 h, fin + 4 h)` con `OUTER APPLY` (corrige H1, H2; D1) · `fix`
+- [x] 2.1 Calcular por trabajador el inicio y fin programado del turno (`@Fecha + HoraEntrada`; fin +1 día si `CruzaMedianoche`) y buscar marcaciones en la ventana `[inicio − 4 h, fin + 4 h)` con `OUTER APPLY` (corrige H1, H2; D1) · `fix`
 - [ ] 2.2 Atraso como `DATEDIFF(MINUTE, inicio programado, Entrada)` acotado a 0; `ISNULL` a 0 en horas y atraso; salida sin entrada → `Ausente` mostrando la Salida, 0.00 h, con comentario en el SQL que explique la elección y remita a la mejora propuesta "Inconsistencia" (corrige H3, H4, H6; D2) · `fix`
 - [ ] 2.3 Comentario de una línea por corrección en `sql/sp_calcula_horas_dia.sql` (qué estaba mal / qué cambió) · `docs` · revisor: `revisor-pr`
 
